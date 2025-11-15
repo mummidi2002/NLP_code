@@ -1,0 +1,33 @@
+import nltk
+from nltk.corpus import stopwords
+from nltk import word_tokenize, pos_tag
+from nltk.stem import WordNetLemmatizer
+
+# Download required resources (only needed once)
+nltk.download("punkt")
+nltk.download("stopwords")
+nltk.download("averaged_perceptron_tagger")
+nltk.download("wordnet")
+
+text = "John enjoys playing football while Mary loves reading books in the library."
+
+# 1. Tokenize the sentence
+tokens_list = word_tokenize(text)
+
+# 2. Filter out stopwords
+stop_set = stopwords.words("english")
+clean_tokens = [tok for tok in tokens_list if tok.lower() not in stop_set]
+
+# 3. Lemmatization
+lemma = WordNetLemmatizer()
+lemmatized = [lemma.lemmatize(tok) for tok in clean_tokens]
+
+# 4. POS tagging and retaining only nouns + verbs
+tagged_words = pos_tag(lemmatized)
+
+noun_tags = ("NN", "NNS", "NNP", "NNPS")
+verb_tags = ("VB", "VBD", "VBG", "VBN", "VBP", "VBZ")
+
+final_words = [w for w, t in tagged_words if t.startswith("NN") or t.startswith("VB")]
+
+print("Result:", final_words)
